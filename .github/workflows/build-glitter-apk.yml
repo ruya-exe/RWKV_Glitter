@@ -5,7 +5,7 @@ on:
     branches: [glitter]
   workflow_dispatch:
   push:
-    branches: [glitter]
+    branches: [build/training-journal-actions]
 
 permissions:
   contents: read
@@ -72,8 +72,8 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::warning::Release keystore secrets not set; signing with a throwaway debug key (install will not update)."
-            exit 0
+            echo "::error::Glitter release signing is required for this APK."
+            exit 1
           fi
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/glitter-release.jks
           {
